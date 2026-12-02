@@ -12,10 +12,16 @@ Neste semestre o projeto foi evoluído para **guardar os dados em um banco de da
 
 Pré-requisito: Java 17 ou superior instalado.
 
-Dê dois cliques em `executar.bat` **ou**, no terminal, dentro da pasta `projeto-final`:
+**Windows:** dê dois cliques em `executar.bat` **ou**, no terminal, dentro da pasta do projeto:
 
 ```powershell
 .\executar.bat
+```
+
+**Linux/macOS:** no terminal, dentro da pasta do projeto (precisa do JDK, com `javac`):
+
+```bash
+./executar.sh
 ```
 
 O script compila tudo e abre o menu. Na primeira execução é criada a pasta `dados/` com o arquivo do banco (`transescolar.mv.db`). Para "zerar" o sistema, basta apagar essa pasta.
@@ -196,14 +202,14 @@ Os métodos `consultar`, `executar` e `inserir` definem um roteiro fixo: *abrir 
 | 8 opções no menu | +3: **Remover rota**, **Ativar/Inativar aluno** (usa `atualizar`) e **Relatório geral** (streams) |
 | Sem verificação de duplicidade de rota / aluno repetido na rota / aluno inativo | Essas regras foram adicionadas nos controllers/fachada |
 
-Arquivos **novos**: `config/ConexaoBD`, `model/dao/AbstractDAO`, `model/dao/DAOException`, `model/dao/MotoristaDAO`, `model/dao/VeiculoDAO`, `dto/*`, `mapper/DTOMapper`, `facade/TransEscolarFacade`, `observer/*`, `executar.bat`, `lib/h2-2.2.224.jar`.
+Arquivos **novos**: `config/ConexaoBD`, `model/dao/AbstractDAO`, `model/dao/DAOException`, `model/dao/MotoristaDAO`, `model/dao/VeiculoDAO`, `dto/*`, `mapper/DTOMapper`, `facade/TransEscolarFacade`, `observer/*`, `executar.bat`, `executar.sh`, `lib/h2-2.2.224.jar`.
 Arquivos **reescritos**: os DAOs antigos, os controllers, `Crud` e `Menu`. Entidades ganharam `id` (e o `Aluno` ganhou o Builder).
 
 ---
 
 ## 6. Roteiro sugerido para a apresentação
 
-1. Rodar `executar.bat`, cadastrar 2 alunos e 1 rota com capacidade 1. Mostrar o `[LOG ...]` aparecendo (Observer).
+1. Rodar `executar.bat` (ou `./executar.sh` no Linux), cadastrar 2 alunos e 1 rota com capacidade 1. Mostrar o `[LOG ...]` aparecendo (Observer).
 2. Adicionar um aluno à rota e tentar adicionar o segundo → "Rota sem vagas disponíveis" (exceção personalizada).
 3. **Fechar o programa e abrir de novo** → listar rotas/alunos: os dados continuam lá (persistência).
 4. Mostrar a opção 11 (relatório) e abrir `gerarRelatorio()` para explicar os streams.

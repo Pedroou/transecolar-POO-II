@@ -219,7 +219,7 @@ As subclasses fornecem só o que varia: o SQL, os parâmetros (por lambda) e o m
 
 ## 14. Correto funcionamento do sistema
 
-**Como executar:** rode `executar.bat` (requer Java 17+). Ele compila e abre o menu.
+**Como executar:** rode `executar.bat` no Windows ou `./executar.sh` no Linux/macOS (requer Java 17+). Ele compila e abre o menu.
 
 **O que foi testado:**
 - Cadastro de alunos e rotas.
